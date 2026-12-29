@@ -1,5 +1,6 @@
-from typing import Type, Optional, List
 from datetime import date
+from enum import Enum
+from typing import Optional, Type
 
 from pydantic import BaseModel, Field
 
@@ -8,17 +9,46 @@ from document_ia_schemas.base_document_type_schema import FuzzyDate
 from document_ia_schemas.field_metrics import Metric
 
 
+class CodeCaracteristiqueFCS(str, Enum):
+    FDK = "FDK"
+    CLH = "CLH"
+    CLO = "CLO"
+    SYS = "SYS"
+    GND = "GND"
+    IGE = "IGE"
+    OGE = "OGE"
+    SND = "SND"
+    VIB = "VIB"
+    MTN = "MTN"
+    VIS = "VIS"
+    NAV = "NAV"
+    ATM = "ATM"
+    OST = "OST"
+
+
+class TypeFSTD(str, Enum):
+    FFS = "FFS"
+    FTD = "FTD"
+    FNPT = "FNPT"
+    BITD = "BITD"
+
+
+class CategorieAeronef(str, Enum):
+    AVION = "A"
+    HELICOPTERE = "H"
+
+
 class CaracteristiqueFCSModel(BaseModel):
     """Ligne du tableau 'FSTD CAPABILITY SIGNATURE (FCS)' du Form 145 applicable à
     partir du 30 avril 2028 (1 ligne = 1 caractéristique).
     """
 
-    code: Optional[str] = Field(
+    code: Optional[CodeCaracteristiqueFCS] = Field(
         default=None,
         description=(
             "Code de la caractéristique, entre parenthèses après son libellé : "
-            "FDK, CLH, CLO, SYS, GND, IGE, OGE, SND, VIB, MTN, VIS, NAV, ATM ou "
-            "OST."
+            "`FDK`, `CLH`, `CLO`, `SYS`, `GND`, `IGE`, `OGE`, `SND`, `VIB`, `MTN`, "
+            "`VIS`, `NAV`, `ATM` ou `OST`."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
@@ -91,12 +121,12 @@ class AgrementFSTDModel(BaseModel):
     )
 
     # --- Simulateur ---
-    type_fstd: Optional[str] = Field(
+    type_fstd: Optional[TypeFSTD] = Field(
         default=None,
         description=(
-            "Type de simulateur, d'après le niveau de qualification : 'FFS' (Full "
-            "Flight Simulator), 'FTD' (Flight Training Device), 'FNPT' (Flight and "
-            "Navigation Procedures Trainer) ou 'BITD' (Basic Instrument Training "
+            "Type de simulateur, d'après le niveau de qualification : `FFS` (Full "
+            "Flight Simulator), `FTD` (Flight Training Device), `FNPT` (Flight and "
+            "Navigation Procedures Trainer) ou `BITD` (Basic Instrument Training "
             "Device)."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
@@ -109,10 +139,10 @@ class AgrementFSTDModel(BaseModel):
         ),
         json_schema_extra={"metrics": Metric.LEVENSHTEIN_DISTANCE},
     )
-    categorie_aeronef: Optional[str] = Field(
+    categorie_aeronef: Optional[CategorieAeronef] = Field(
         default=None,
         description=(
-            "Catégorie d'aéronef simulée : 'A' (avion) ou 'H' (hélicoptère). Se "
+            "Catégorie d'aéronef simulée : `A` (avion) ou `H` (hélicoptère). Se "
             "déduit de 'CS-FSTD(A)' / 'CS-FSTD(H)', de 'AEROPLANE' / 'HELICOPTER' "
             "ou du type d'aéronef."
         ),
@@ -201,14 +231,14 @@ class AgrementFSTDModel(BaseModel):
         ),
         json_schema_extra={"metrics": Metric.LEVENSHTEIN_DISTANCE},
     )
-    capacite_fcs: List[CaracteristiqueFCSModel] = Field(
+    capacite_fcs: list[CaracteristiqueFCSModel] = Field(
         default_factory=list,
         description=(
             "Tableau 'FSTD CAPABILITY SIGNATURE (FCS)', une ligne par "
             "caractéristique. Les certificats antérieurs à ce tableau n'en ont "
             "pas : liste vide."
         ),
-        json_schema_extra={"metrics": Metric.SKIP},
+        json_schema_extra={"metrics": Metric.DEEP_EQUALITY},
     )
 
     # --- Dates ---
@@ -263,9 +293,9 @@ class AgrementFSTDExtractSchema(BaseDocumentTypeSchema[AgrementFSTDModel]):
             code_fstd="FR-1250",
             version_formulaire=None,
             revision=None,
-            type_fstd="FFS",
+            type_fstd=TypeFSTD.FFS,
             niveau_qualification="FFS level D",
-            categorie_aeronef="A",
+            categorie_aeronef=CategorieAeronef.AVION,
             type_aeronef="A320-200",
             constructeur_fstd=None,
             numero_serie="FFS-24-07",
@@ -286,9 +316,9 @@ class AgrementFSTDExtractSchema(BaseDocumentTypeSchema[AgrementFSTDModel]):
             code_fstd="AT-FNPT-1210",
             version_formulaire="Issue 1",
             revision=None,
-            type_fstd="FNPT",
+            type_fstd=TypeFSTD.FNPT,
             niveau_qualification="FNPT Level II MCC",
-            categorie_aeronef="H",
+            categorie_aeronef=CategorieAeronef.HELICOPTERE,
             type_aeronef="Generic twin-engine helicopter",
             constructeur_fstd="Alpen Simulation GmbH",
             numero_serie="FNPT-H-03",
@@ -309,9 +339,9 @@ class AgrementFSTDExtractSchema(BaseDocumentTypeSchema[AgrementFSTDModel]):
             code_fstd="EU-A0512",
             version_formulaire="Issue 1",
             revision="2",
-            type_fstd="FFS",
+            type_fstd=TypeFSTD.FFS,
             niveau_qualification="AEROPLANE FFS LEVEL D",
-            categorie_aeronef="A",
+            categorie_aeronef=CategorieAeronef.AVION,
             type_aeronef="Embraer ERJ 190-100",
             constructeur_fstd="CAE",
             numero_serie="5B12-0042",

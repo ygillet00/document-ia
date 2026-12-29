@@ -1,11 +1,26 @@
-from typing import Type, Optional, List
 from datetime import date
+from enum import Enum
+from typing import Optional, Type
 
 from pydantic import BaseModel, Field
 
 from document_ia_schemas import BaseDocumentTypeSchema
 from document_ia_schemas.base_document_type_schema import FuzzyDate
 from document_ia_schemas.field_metrics import Metric
+
+
+class TypeActe(str, Enum):
+    DELIVRANCE = "delivrance"
+    PROROGATION = "prorogation"
+    RENOUVELLEMENT = "renouvellement"
+    EXTENSION_PRIVILEGES = "extension_privileges"
+
+
+class CategorieAeronef(str, Enum):
+    AVION = "A"
+    HELICOPTERE = "H"
+    PLANEUR = "S"
+    BALLON = "B"
 
 
 class AttestationFormationFCLModel(BaseModel):
@@ -81,7 +96,7 @@ class AttestationFormationFCLModel(BaseModel):
         ),
         json_schema_extra={"metrics": Metric.LEVENSHTEIN_DISTANCE},
     )
-    titres_vises: List[str] = Field(
+    titres_vises: list[str] = Field(
         default_factory=list,
         description=(
             "Licence, qualification ou certificat auquel la formation prépare, "
@@ -94,22 +109,21 @@ class AttestationFormationFCLModel(BaseModel):
         ),
         json_schema_extra={"metrics": Metric.TOKEN_SET_EQUALITY},
     )
-    type_acte: Optional[str] = Field(
+    type_acte: Optional[TypeActe] = Field(
         default=None,
         description=(
-            "Objet de la formation, s'il est indiqué : 'délivrance', "
-            "'prorogation', 'renouvellement' ou 'extension de privilèges'. Sinon "
-            "`null`."
+            "Objet de la formation, s'il est indiqué : `delivrance`, `prorogation`, "
+            "`renouvellement` ou `extension_privileges`. Sinon `null`."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
-    categorie_aeronef: Optional[str] = Field(
+    categorie_aeronef: Optional[CategorieAeronef] = Field(
         default=None,
         description=(
-            "Catégorie d'aéronef de la formation : 'A' (avion), 'H' "
-            "(hélicoptère), 'S' (planeur) ou 'B' (ballon). Se déduit du titre "
-            "visé ('PPL(A)', 'FI(H)') ou du type d'aéronef. Si elle ne peut pas "
-            "être établie, `null`."
+            "Catégorie d'aéronef de la formation : `A` (avion), `H` (hélicoptère), "
+            "`S` (planeur) ou `B` (ballon). Se déduit du titre visé ('PPL(A)', "
+            "'FI(H)') ou du type d'aéronef. Si elle ne peut pas être établie, "
+            "`null`."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
@@ -277,7 +291,7 @@ class AttestationFormationFCLExtractSchema(
             intitule_formation="Attestation de formation pratique",
             titres_vises=["PPL"],
             type_acte=None,
-            categorie_aeronef="A",
+            categorie_aeronef=CategorieAeronef.AVION,
             type_aeronef=None,
             date_debut_formation=date(2025, 4, 12),
             date_fin_formation=date(2026, 9, 20),
@@ -303,7 +317,7 @@ class AttestationFormationFCLExtractSchema(
             intitule_formation="Type Rating (H) SP VFR on EC135",
             titres_vises=["QT"],
             type_acte=None,
-            categorie_aeronef="H",
+            categorie_aeronef=CategorieAeronef.HELICOPTERE,
             type_aeronef="EC135",
             date_debut_formation=date(2026, 2, 3),
             date_fin_formation=date(2026, 2, 21),
@@ -331,8 +345,8 @@ class AttestationFormationFCLExtractSchema(
                 "- Qualification de classe multimoteur (avion)"
             ),
             titres_vises=["QC", "IR"],
-            type_acte="renouvellement",
-            categorie_aeronef="A",
+            type_acte=TypeActe.RENOUVELLEMENT,
+            categorie_aeronef=CategorieAeronef.AVION,
             type_aeronef="MEP",
             date_debut_formation=None,
             date_fin_formation=None,

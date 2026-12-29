@@ -1,11 +1,32 @@
-from typing import Type, Optional, List
 from datetime import date
+from enum import Enum
+from typing import Optional, Type
 
 from pydantic import BaseModel, Field
 
 from document_ia_schemas import BaseDocumentTypeSchema
 from document_ia_schemas.base_document_type_schema import FuzzyDate
 from document_ia_schemas.field_metrics import Metric
+
+
+class TypeActe(str, Enum):
+    DELIVRANCE = "delivrance"
+    PROROGATION = "prorogation"
+    RENOUVELLEMENT = "renouvellement"
+    EXTENSION_PRIVILEGES = "extension_privileges"
+
+
+class ResultatEpreuve(str, Enum):
+    REUSSITE = "reussite"
+    REUSSITE_PARTIELLE = "reussite_partielle"
+    ECHEC = "echec"
+
+
+class CategorieAeronef(str, Enum):
+    AVION = "A"
+    HELICOPTERE = "H"
+    PLANEUR = "S"
+    BALLON = "B"
 
 
 class TitreEvalueModel(BaseModel):
@@ -25,23 +46,22 @@ class TitreEvalueModel(BaseModel):
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
-    acte: Optional[str] = Field(
+    acte: Optional[TypeActe] = Field(
         default=None,
         description=(
-            "Objet de l'épreuve pour ce titre, d'après la case cochée ou la "
-            "mention imprimée : 'délivrance' (skill test, initial), 'prorogation' "
-            "(revalidation), 'renouvellement' (renewal) ou 'extension de "
-            "privilèges'. Si ce n'est pas indiqué, `null`."
+            "Objet de l'épreuve pour ce titre, d'après la case cochée ou la mention "
+            "imprimée : `delivrance` (skill test, initial), `prorogation` "
+            "(revalidation), `renouvellement` (renewal) ou `extension_privileges`. "
+            "Si ce n'est pas indiqué, `null`."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
-    resultat: Optional[str] = Field(
+    resultat: Optional[ResultatEpreuve] = Field(
         default=None,
         description=(
-            "Résultat pour ce titre, d'après la case cochée ou la mention "
-            "imprimée : 'réussite' (Pass, Réussite, Admis), 'réussite partielle' "
-            "(Partial pass) ou 'échec' (Fail, Echec, Ajourné). Si le formulaire "
-            "porte deux "
+            "Résultat pour ce titre, d'après la case cochée ou la mention imprimée "
+            ": `reussite` (Pass, Réussite, Admis), `reussite_partielle` (Partial "
+            "pass) ou `echec` (Fail, Echec, Ajourné). Si le formulaire porte deux "
             "tentatives, résultat de la dernière tentative remplie. Si aucun "
             "résultat n'est indiqué, `null`."
         ),
@@ -118,7 +138,7 @@ class CompteRenduEpreuvePratiqueFCLModel(BaseModel):
     )
 
     # --- Épreuve ---
-    titres_evalues: List[TitreEvalueModel] = Field(
+    titres_evalues: list[TitreEvalueModel] = Field(
         default_factory=list,
         description=(
             "Titres sur lesquels porte l'épreuve, un élément par titre coché ou "
@@ -126,14 +146,14 @@ class CompteRenduEpreuvePratiqueFCLModel(BaseModel):
             "donne qu'un résultat d'ensemble, le reporter sur chaque titre. Ne "
             "pas reprendre les options imprimées mais non cochées."
         ),
-        json_schema_extra={"metrics": Metric.SKIP},
+        json_schema_extra={"metrics": Metric.DEEP_EQUALITY},
     )
-    categorie_aeronef: Optional[str] = Field(
+    categorie_aeronef: Optional[CategorieAeronef] = Field(
         default=None,
         description=(
-            "Catégorie d'aéronef de l'épreuve : 'A' (avion), 'H' (hélicoptère), "
-            "'S' (planeur) ou 'B' (ballon). Se déduit du titre du formulaire, du "
-            "titre évalué ('PPL(A)', 'TR(H)') ou du type d'aéronef."
+            "Catégorie d'aéronef de l'épreuve : `A` (avion), `H` (hélicoptère), `S` "
+            "(planeur) ou `B` (ballon). Se déduit du titre du formulaire, du titre "
+            "évalué ('PPL(A)', 'TR(H)') ou du type d'aéronef."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
@@ -201,7 +221,7 @@ class CompteRenduEpreuvePratiqueFCLModel(BaseModel):
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
-    sections_echouees: List[str] = Field(
+    sections_echouees: list[str] = Field(
         default_factory=list,
         description=(
             "Sections ou exercices notés en échec, tels que désignés sur le "
@@ -313,9 +333,13 @@ class CompteRenduEpreuvePratiqueFCLExtractSchema(
             etat_delivrance_licence=None,
             organisme_formation="Aéroclub des Trois Vallées",
             titres_evalues=[
-                TitreEvalueModel(titre="PPL", acte="délivrance", resultat="réussite"),
+                TitreEvalueModel(
+                    titre="PPL",
+                    acte=TypeActe.DELIVRANCE,
+                    resultat=ResultatEpreuve.REUSSITE,
+                ),
             ],
-            categorie_aeronef="A",
+            categorie_aeronef=CategorieAeronef.AVION,
             type_aeronef="DR400",
             immatriculation="F-ABCD",
             sur_simulateur=False,
@@ -341,10 +365,18 @@ class CompteRenduEpreuvePratiqueFCLExtractSchema(
             etat_delivrance_licence="France",
             organisme_formation=None,
             titres_evalues=[
-                TitreEvalueModel(titre="QT", acte="prorogation", resultat="réussite"),
-                TitreEvalueModel(titre="IR", acte="prorogation", resultat="réussite"),
+                TitreEvalueModel(
+                    titre="QT",
+                    acte=TypeActe.PROROGATION,
+                    resultat=ResultatEpreuve.REUSSITE,
+                ),
+                TitreEvalueModel(
+                    titre="IR",
+                    acte=TypeActe.PROROGATION,
+                    resultat=ResultatEpreuve.REUSSITE,
+                ),
             ],
-            categorie_aeronef="A",
+            categorie_aeronef=CategorieAeronef.AVION,
             type_aeronef="A320",
             immatriculation="FR-301",
             sur_simulateur=True,
@@ -371,10 +403,12 @@ class CompteRenduEpreuvePratiqueFCLExtractSchema(
             organisme_formation="AIR FORMATION GARONNE",
             titres_evalues=[
                 TitreEvalueModel(
-                    titre="QC", acte="délivrance", resultat="réussite partielle"
+                    titre="QC",
+                    acte=TypeActe.DELIVRANCE,
+                    resultat=ResultatEpreuve.REUSSITE_PARTIELLE,
                 ),
             ],
-            categorie_aeronef="A",
+            categorie_aeronef=CategorieAeronef.AVION,
             type_aeronef="MEP (land)",
             immatriculation="F-EFGH",
             sur_simulateur=False,

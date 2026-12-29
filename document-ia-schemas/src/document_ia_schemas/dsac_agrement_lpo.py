@@ -1,5 +1,5 @@
-from typing import Type, Optional, List
 from datetime import date
+from typing import Optional, Type
 
 from pydantic import BaseModel, Field
 
@@ -61,7 +61,7 @@ class AgrementLPOModel(BaseModel):
     )
 
     # --- Périmètre de l'agrément ---
-    langues: List[str] = Field(
+    langues: list[str] = Field(
         default_factory=list,
         description=(
             "Langue(s) que l'organisme est autorisé à évaluer, en français et en "
@@ -78,7 +78,7 @@ class AgrementLPOModel(BaseModel):
         ),
         json_schema_extra={"metrics": Metric.COMPARE_NUMBER},
     )
-    privileges: List[str] = Field(
+    privileges: list[str] = Field(
         default_factory=list,
         description=(
             "Périmètre de l'agrément : un élément par ligne de la liste des "
@@ -88,7 +88,7 @@ class AgrementLPOModel(BaseModel):
             "évaluations à distance. Si le certificat ne détaille pas de "
             "périmètre, liste vide."
         ),
-        json_schema_extra={"metrics": Metric.SKIP},
+        json_schema_extra={"metrics": Metric.DEEP_EQUALITY},
     )
 
     # --- Dates ---

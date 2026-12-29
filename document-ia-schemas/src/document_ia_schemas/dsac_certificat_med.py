@@ -1,11 +1,18 @@
-from typing import Type, Optional, List
 from datetime import date
+from enum import Enum
+from typing import Optional, Type
 
 from pydantic import BaseModel, Field
 
 from document_ia_schemas import BaseDocumentTypeSchema
 from document_ia_schemas.base_document_type_schema import FuzzyDate
 from document_ia_schemas.field_metrics import Metric
+
+
+class ClasseMedicale(str, Enum):
+    CLASSE_1 = "classe_1"
+    CLASSE_2 = "classe_2"
+    LAPL = "lapl"
 
 
 class CertificatMedicalModel(BaseModel):
@@ -42,13 +49,12 @@ class CertificatMedicalModel(BaseModel):
         ),
         json_schema_extra={"metrics": Metric.LEVENSHTEIN_DISTANCE},
     )
-    classe: Optional[str] = Field(
+    classe: Optional[ClasseMedicale] = Field(
         default=None,
         description=(
-            "Rubrique II = Classe du certificat, d'après le titre ou la "
-            "couverture. Valeurs : 'Classe 1', 'Classe 2' ou 'LAPL'. Si le titre "
-            "cite plusieurs classes (ex. 'Classe 2 / LAPL'), retenir la plus "
-            "élevée."
+            "Rubrique II = Classe du certificat, d'après le titre ou la couverture "
+            ": `classe_1`, `classe_2` ou `lapl`. Si le titre cite plusieurs classes "
+            "(ex. 'Classe 2 / LAPL'), retenir la plus élevée."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
@@ -129,7 +135,7 @@ class CertificatMedicalModel(BaseModel):
     )
 
     # --- Rubrique XIII : limitations ---
-    limitations: List[str] = Field(
+    limitations: list[str] = Field(
         default_factory=list,
         description=(
             "Rubrique XIII = Limitations : codes inscrits, un élément par code "
@@ -253,7 +259,7 @@ class CertificatMedicalExtractSchema(BaseDocumentTypeSchema[CertificatMedicalMod
             etat_licence="France",
             autorite_emission="Direction générale de l'aviation civile",
             numero_certificat=None,
-            classe="Classe 2",
+            classe=ClasseMedicale.CLASSE_2,
             date_expiration_classe_1=None,
             date_expiration_classe_1_monopilote=None,
             date_expiration_classe_2=date(2031, 6, 2),
@@ -279,7 +285,7 @@ class CertificatMedicalExtractSchema(BaseDocumentTypeSchema[CertificatMedicalMod
             etat_licence="Deutschland",
             autorite_emission="Luftfahrt-Bundesamt",
             numero_certificat="DEU-1234567",
-            classe="Classe 1",
+            classe=ClasseMedicale.CLASSE_1,
             date_expiration_classe_1=date(2026, 12, 12),
             date_expiration_classe_1_monopilote=date(2026, 12, 12),
             date_expiration_classe_2=date(2030, 12, 12),
@@ -308,7 +314,7 @@ class CertificatMedicalExtractSchema(BaseDocumentTypeSchema[CertificatMedicalMod
             etat_licence="FRANCE",
             autorite_emission="Direction générale de l'aviation civile",
             numero_certificat=None,
-            classe="Classe 2",
+            classe=ClasseMedicale.CLASSE_2,
             date_expiration_classe_1=None,
             date_expiration_classe_1_monopilote=None,
             date_expiration_classe_2=date(2027, 9, 2),

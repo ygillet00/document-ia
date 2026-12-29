@@ -1,11 +1,40 @@
-from typing import Type, Optional, List
 from datetime import date
+from enum import Enum
+from typing import Optional, Type
 
 from pydantic import BaseModel, Field
 
 from document_ia_schemas import BaseDocumentTypeSchema
 from document_ia_schemas.base_document_type_schema import FuzzyDate
 from document_ia_schemas.field_metrics import Metric
+
+
+class LicenceVisee(str, Enum):
+    LAPL = "LAPL"
+    PPL = "PPL"
+    GPL = "GPL"
+    SPL = "SPL"
+    BPL = "BPL"
+    CPL = "CPL"
+    MPL = "MPL"
+    ATPL = "ATPL"
+    IR = "IR"
+    CB_IR = "CB-IR"
+    BIR = "BIR"
+
+
+class CategorieAeronef(str, Enum):
+    AVION = "A"
+    HELICOPTERE = "H"
+    DIRIGEABLE = "As"
+    PLANEUR = "S"
+    BALLON = "B"
+
+
+class Reglementation(str, Enum):
+    PART_FCL = "Part-FCL"
+    PART_SFCL = "Part-SFCL"
+    PART_BFCL = "Part-BFCL"
 
 
 class EpreuveTheoriqueModel(BaseModel):
@@ -150,30 +179,30 @@ class CertificatTheoriqueFCLModel(BaseModel):
         ),
         json_schema_extra={"metrics": Metric.LEVENSHTEIN_DISTANCE},
     )
-    licences_visees: List[str] = Field(
+    licences_visees: list[LicenceVisee] = Field(
         default_factory=list,
         description=(
             "Sigle de la ou des licences ou qualifications visées, sans la "
-            "catégorie d'aéronef. Valeurs possibles : LAPL, PPL, GPL, SPL, BPL, "
-            "CPL, MPL, ATPL, IR, CB-IR, BIR. Ex. 'LAPL(A) et PPL(A)' donne "
-            "['LAPL', 'PPL']."
+            "catégorie d'aéronef : `LAPL`, `PPL`, `GPL`, `SPL`, `BPL`, `CPL`, "
+            "`MPL`, `ATPL`, `IR`, `CB-IR` ou `BIR`. Ex. 'LAPL(A) et PPL(A)' donne "
+            "`LAPL` et `PPL`."
         ),
         json_schema_extra={"metrics": Metric.TOKEN_SET_EQUALITY},
     )
-    categorie_aeronef: Optional[str] = Field(
+    categorie_aeronef: Optional[CategorieAeronef] = Field(
         default=None,
         description=(
-            "Catégorie d'aéronef de l'examen : 'A' (avion), 'H' (hélicoptère), "
-            "'As' (dirigeable), 'S' (planeur) ou 'B' (ballon). Ex. 'PPL(A)' donne "
-            "'A'. Si elle n'est pas indiquée, `null`."
+            "Catégorie d'aéronef de l'examen : `A` (avion), `H` (hélicoptère), `As` "
+            "(dirigeable), `S` (planeur) ou `B` (ballon). Ex. 'PPL(A)' donne `A`. "
+            "Si elle n'est pas indiquée, `null`."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
-    reglementation: Optional[str] = Field(
+    reglementation: Optional[Reglementation] = Field(
         default=None,
         description=(
-            "Référentiel de l'examen : 'Part-FCL', 'Part-SFCL' (planeur) ou "
-            "'Part-BFCL' (ballon). Reprendre la mention imprimée ; à défaut, le "
+            "Référentiel de l'examen : `Part-FCL`, `Part-SFCL` (planeur) ou "
+            "`Part-BFCL` (ballon). Reprendre la mention imprimée ; à défaut, le "
             "déduire de la licence visée."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
@@ -225,7 +254,7 @@ class CertificatTheoriqueFCLModel(BaseModel):
     )
 
     # --- Détail par matière (relevés) ---
-    epreuves: List[EpreuveTheoriqueModel] = Field(
+    epreuves: list[EpreuveTheoriqueModel] = Field(
         default_factory=list,
         description=(
             "Détail des épreuves par matière, quand le document comporte un "
@@ -234,7 +263,7 @@ class CertificatTheoriqueFCLModel(BaseModel):
             "document atteste la réussite sans tableau de résultats, liste vide : "
             "ne pas reconstituer les matières à partir de l'intitulé de l'examen."
         ),
-        json_schema_extra={"metrics": Metric.SKIP},
+        json_schema_extra={"metrics": Metric.DEEP_EQUALITY},
     )
 
 
@@ -274,9 +303,9 @@ class CertificatTheoriqueFCLExtractSchema(
             prenom="Jean",
             date_naissance=date(1999, 3, 14),
             intitule_examen="Pilote de ligne avion PART-FCL (ATPLA)",
-            licences_visees=["ATPL"],
-            categorie_aeronef="A",
-            reglementation="Part-FCL",
+            licences_visees=[LicenceVisee.ATPL],
+            categorie_aeronef=CategorieAeronef.AVION,
+            reglementation=Reglementation.PART_FCL,
             evaluation_100ksa=True,
             date_reussite=date(2025, 11, 20),
             date_document=date(2025, 12, 8),
@@ -293,9 +322,9 @@ class CertificatTheoriqueFCLExtractSchema(
             prenom="Lucía",
             date_naissance=None,
             intitule_examen="SPL PLANEADOR Y MOTOVELERO",
-            licences_visees=["SPL"],
-            categorie_aeronef="S",
-            reglementation="Part-SFCL",
+            licences_visees=[LicenceVisee.SPL],
+            categorie_aeronef=CategorieAeronef.PLANEUR,
+            reglementation=Reglementation.PART_SFCL,
             evaluation_100ksa=None,
             date_reussite=None,
             date_document=date(2026, 2, 10),
@@ -349,9 +378,9 @@ class CertificatTheoriqueFCLExtractSchema(
             prenom="Claire",
             date_naissance=date(2004, 6, 2),
             intitule_examen="Pilote Privé Avion LAPL(A) et PPL(A)",
-            licences_visees=["LAPL", "PPL"],
-            categorie_aeronef="A",
-            reglementation="Part-FCL",
+            licences_visees=[LicenceVisee.LAPL, LicenceVisee.PPL],
+            categorie_aeronef=CategorieAeronef.AVION,
+            reglementation=Reglementation.PART_FCL,
             evaluation_100ksa=None,
             date_reussite=date(2026, 3, 4),
             date_document=date(2026, 3, 4),

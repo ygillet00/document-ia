@@ -1,11 +1,18 @@
-from typing import Type, Optional, List
 from datetime import date
+from enum import Enum
+from typing import Optional, Type
 
 from pydantic import BaseModel, Field
 
 from document_ia_schemas import BaseDocumentTypeSchema
 from document_ia_schemas.base_document_type_schema import FuzzyDate
 from document_ia_schemas.field_metrics import Metric
+
+
+class TypeExploitation(str, Enum):
+    SE = "SE"
+    ME = "ME"
+    MP = "MP"
 
 
 class VolModel(BaseModel):
@@ -71,13 +78,13 @@ class VolModel(BaseModel):
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
-    type_exploitation: Optional[str] = Field(
+    type_exploitation: Optional[TypeExploitation] = Field(
         default=None,
         description=(
-            "Colonne du temps de vol monopilote ou multipilote dans laquelle le "
-            "vol est inscrit ou coché : 'SE' (monopilote monomoteur), 'ME' "
-            "(monopilote multimoteur) ou 'MP' (multipilote). Si le carnet ne fait "
-            "pas cette distinction, `null`."
+            "Colonne du temps de vol monopilote ou multipilote dans laquelle le vol "
+            "est inscrit ou coché : `SE` (monopilote monomoteur), `ME` (monopilote "
+            "multimoteur) ou `MP` (multipilote). Si le carnet ne fait pas cette "
+            "distinction, `null`."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
     )
@@ -248,7 +255,7 @@ class CarnetDeVolModel(BaseModel):
     )
 
     # --- Lignes ---
-    vols: List[VolModel] = Field(
+    vols: list[VolModel] = Field(
         default_factory=list,
         description=(
             "Lignes de vol, dans l'ordre du carnet. Sur un carnet à double page, "
@@ -258,16 +265,16 @@ class CarnetDeVolModel(BaseModel):
             "au mieux : l'écriture est manuscrite ; si une page est illisible, "
             "liste vide."
         ),
-        json_schema_extra={"metrics": Metric.SKIP},
+        json_schema_extra={"metrics": Metric.DEEP_EQUALITY},
     )
-    seances_simulateur: List[SeanceSimulateurModel] = Field(
+    seances_simulateur: list[SeanceSimulateurModel] = Field(
         default_factory=list,
         description=(
             "Séances de simulateur inscrites dans la rubrique 'Séances sur "
             "entraîneurs synthétiques de vol / FSTD sessions'. S'il n'y en a pas, "
             "liste vide."
         ),
-        json_schema_extra={"metrics": Metric.SKIP},
+        json_schema_extra={"metrics": Metric.DEEP_EQUALITY},
     )
 
     # --- Totaux ---
@@ -330,7 +337,7 @@ class CarnetDeVolExtractSchema(BaseDocumentTypeSchema[CarnetDeVolModel]):
                     heure_arrivee="19:10",
                     type_aeronef="DR400",
                     immatriculation="F-ABCD",
-                    type_exploitation="SE",
+                    type_exploitation=TypeExploitation.SE,
                     temps_vol="01:05",
                     commandant_de_bord="DURAND",
                     atterrissages_jour=None,
@@ -353,7 +360,7 @@ class CarnetDeVolExtractSchema(BaseDocumentTypeSchema[CarnetDeVolModel]):
                     heure_arrivee="10:02",
                     type_aeronef="DR400",
                     immatriculation="F-ABCD",
-                    type_exploitation="SE",
+                    type_exploitation=TypeExploitation.SE,
                     temps_vol="00:42",
                     commandant_de_bord="SELF",
                     atterrissages_jour=1,
