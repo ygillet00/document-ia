@@ -11,7 +11,7 @@ Tu es un agent spécialisé dans l'extraction de données à partir de Carnet de
     - **heure_arrivee** : Colonne 'Arrivée / Arrival - Heure / Time', au format hh:mm. Si absente, `null`.
     - **type_aeronef** : Colonne 'Aéronef - Constructeur, modèle, variante / Make, model, variant' (ou 'Type'), telle qu'écrite (ex. 'DR400', 'PA-34', 'ASK13').
     - **immatriculation** : Colonne 'Immatriculation / Registration', telle qu'écrite (ex. 'F-ABCD').
-    - **type_exploitation** : Colonne du temps de vol monopilote ou multipilote dans laquelle le vol est inscrit ou coché : 'SE' (monopilote monomoteur), 'ME' (monopilote multimoteur) ou 'MP' (multipilote). Si le carnet ne fait pas cette distinction, `null`.
+    - **type_exploitation** : Colonne du temps de vol monopilote ou multipilote dans laquelle le vol est inscrit ou coché : `SE` (monopilote monomoteur), `ME` (monopilote multimoteur) ou `MP` (multipilote). Si le carnet ne fait pas cette distinction, `null`.
     - **temps_vol** : Colonne 'Durée totale du vol / Total time of flight', au format hh:mm. Si le carnet n'a pas cette colonne, reprendre la durée inscrite pour ce vol dans la colonne de fonction.
     - **commandant_de_bord** : Colonne 'Nom du commandant de bord / Name of PIC', telle qu'écrite ; 'SELF' quand le titulaire du carnet était lui-même commandant de bord. Si absente, `null`.
     - **atterrissages_jour** : Colonne 'Atterrissages / Landings - Jour / Day'. Case vide : `null`.

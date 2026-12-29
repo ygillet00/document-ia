@@ -8,9 +8,9 @@ Tu es un agent spécialisé dans l'extraction de données à partir de Attestati
 - **prenom** : Prénom(s) du candidat.
 - **date_naissance** : Date de naissance du candidat. Si absente, `null`.
 - **intitule_examen** : Intitulé de l'examen tel qu'imprimé, dans la première langue du document (ex. 'Pilote privé avion LAPL(A) et PPL(A)', 'ATPL(A) theoretical knowledge examination'). Sur un document bilingue, ne pas reprendre la traduction.
-- **licences_visees** : Sigle de la ou des licences ou qualifications visées, sans la catégorie d'aéronef. Valeurs possibles : LAPL, PPL, GPL, SPL, BPL, CPL, MPL, ATPL, IR, CB-IR, BIR. Ex. 'LAPL(A) et PPL(A)' donne ['LAPL', 'PPL'].
-- **categorie_aeronef** : Catégorie d'aéronef de l'examen : 'A' (avion), 'H' (hélicoptère), 'As' (dirigeable), 'S' (planeur) ou 'B' (ballon). Ex. 'PPL(A)' donne 'A'. Si elle n'est pas indiquée, `null`.
-- **reglementation** : Référentiel de l'examen : 'Part-FCL', 'Part-SFCL' (planeur) ou 'Part-BFCL' (ballon). Reprendre la mention imprimée ; à défaut, le déduire de la licence visée.
+- **licences_visees (Liste)** : Sigle de la ou des licences ou qualifications visées, sans la catégorie d'aéronef : `LAPL`, `PPL`, `GPL`, `SPL`, `BPL`, `CPL`, `MPL`, `ATPL`, `IR`, `CB-IR` ou `BIR`. Ex. 'LAPL(A) et PPL(A)' donne `LAPL` et `PPL`.
+- **categorie_aeronef** : Catégorie d'aéronef de l'examen : `A` (avion), `H` (hélicoptère), `As` (dirigeable), `S` (planeur) ou `B` (ballon). Ex. 'PPL(A)' donne `A`. Si elle n'est pas indiquée, `null`.
+- **reglementation** : Référentiel de l'examen : `Part-FCL`, `Part-SFCL` (planeur) ou `Part-BFCL` (ballon). Reprendre la mention imprimée ; à défaut, le déduire de la licence visée.
 - **evaluation_100ksa** : `true` si le document mentionne l'évaluation du domaine 100 KSA ('Area 100 KSA'), propre aux licences professionnelles. Sinon `null`.
 - **date_reussite** : Date de réussite de l'examen, lorsqu'elle est imprimée comme telle (ex. 'Date de réussite', 'Session du', 'Date of successful completion'). Ne pas la déduire d'un tableau d'épreuves : si elle n'est pas imprimée, `null`.
 - **date_document** : Date d'établissement du document (ex. 'Fait à ..., le', 'Date', 'Fecha'). Si absente, `null`.
@@ -73,7 +73,7 @@ Réponds UNIQUEMENT avec un objet JSON au format suivant :
   "date_naissance": "string",
   "intitule_examen": "string",
   "licences_visees": [
-    "string"
+    {}
   ],
   "categorie_aeronef": "string",
   "reglementation": "string",

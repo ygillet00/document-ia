@@ -9,8 +9,8 @@ Tu es un agent spécialisé dans l'extraction de données à partir de Attestati
 - **numero_licence** : Numéro de licence du stagiaire, s'il est indiqué (ex. 'FRA.FCL.CA12345678'). Si absent, `null`.
 - **intitule_formation** : Intitulé de la formation, tel qu'il figure dans le titre, dans la phrase d'attestation ou en regard de la case cochée (ex. 'Qualification de type AIRBUS A320', 'Type Rating Instructor (H)', 'Séminaire de recyclage examinateur').
 - **titres_vises** : Licence, qualification ou certificat auquel la formation prépare, sous forme de sigle, un élément par titre : licence (LAPL, PPL, SPL, BPL, CPL, MPL, ATPL), qualification de classe ('QC') ou de type ('QT'), IR, certificat d'instructeur (FI, TRI, CRI, IRI, SFI, MCCI, STI) ou d'examinateur (FE, TRE, CRE, IRE, SFE, FIE). Pour une autre formation, reprendre son nom court (ex. 'vol de nuit', 'MCC', 'UPRT').
-- **type_acte** : Objet de la formation, s'il est indiqué : 'délivrance', 'prorogation', 'renouvellement' ou 'extension de privilèges'. Sinon `null`.
-- **categorie_aeronef** : Catégorie d'aéronef de la formation : 'A' (avion), 'H' (hélicoptère), 'S' (planeur) ou 'B' (ballon). Se déduit du titre visé ('PPL(A)', 'FI(H)') ou du type d'aéronef. Si elle ne peut pas être établie, `null`.
+- **type_acte** : Objet de la formation, s'il est indiqué : `delivrance`, `prorogation`, `renouvellement` ou `extension_privileges`. Sinon `null`.
+- **categorie_aeronef** : Catégorie d'aéronef de la formation : `A` (avion), `H` (hélicoptère), `S` (planeur) ou `B` (ballon). Se déduit du titre visé ('PPL(A)', 'FI(H)') ou du type d'aéronef. Si elle ne peut pas être établie, `null`.
 - **type_aeronef** : Classe ou type d'aéronef sur lequel porte la formation, tel qu'écrit (ex. 'SEP', 'MEP', 'A320', 'EC175'). Si la formation ne porte pas sur une classe ou un type précis, `null`.
 - **date_debut_formation** : Date de début de la formation. Si l'attestation ne donne qu'une seule date de stage, `null`.
 - **date_fin_formation** : Date de fin de la formation, ou date du stage s'il s'est tenu sur une journée. Si absente, `null`.

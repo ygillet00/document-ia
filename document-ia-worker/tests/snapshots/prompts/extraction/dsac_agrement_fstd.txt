@@ -5,9 +5,9 @@ Tu es un agent spécialisé dans l'extraction de données à partir de Certifica
 - **code_fstd** : Code du simulateur, qui sert aussi de numéro de certificat : un préfixe en lettres propre à l'autorité suivi d'un numéro, tel qu'imprimé (ex. 'FR-117', 'AT-FFS-1154', 'EU-A0407'). Figure sous le titre ou après 'FSTD No.', 'Reference'.
 - **version_formulaire** : Version du formulaire en pied de page, sous la forme 'Issue N' (ex. 'EASA Form 145 Issue 1' donne 'Issue 1'). Si le numéro d'issue n'est pas imprimé, `null`.
 - **revision** : Numéro de révision du certificat, s'il est imprimé (ex. après 'Revision'). Sinon `null`.
-- **type_fstd** : Type de simulateur, d'après le niveau de qualification : 'FFS' (Full Flight Simulator), 'FTD' (Flight Training Device), 'FNPT' (Flight and Navigation Procedures Trainer) ou 'BITD' (Basic Instrument Training Device).
+- **type_fstd** : Type de simulateur, d'après le niveau de qualification : `FFS` (Full Flight Simulator), `FTD` (Flight Training Device), `FNPT` (Flight and Navigation Procedures Trainer) ou `BITD` (Basic Instrument Training Device).
 - **niveau_qualification** : Rubrique 'FSTD qualification level' ou 'FSTD type and level', telle qu'imprimée (ex. 'FFS Level D', 'FNPT II MCC', 'FTD Level 2').
-- **categorie_aeronef** : Catégorie d'aéronef simulée : 'A' (avion) ou 'H' (hélicoptère). Se déduit de 'CS-FSTD(A)' / 'CS-FSTD(H)', de 'AEROPLANE' / 'HELICOPTER' ou du type d'aéronef.
+- **categorie_aeronef** : Catégorie d'aéronef simulée : `A` (avion) ou `H` (hélicoptère). Se déduit de 'CS-FSTD(A)' / 'CS-FSTD(H)', de 'AEROPLANE' / 'HELICOPTER' ou du type d'aéronef.
 - **type_aeronef** : Aéronef simulé : rubrique 'Type or variant of aircraft', ou type imprimé sur la première page, tel qu'imprimé (ex. 'A320-200', 'ATR 72-600').
 - **constructeur_fstd** : Constructeur du simulateur ('FSTD manufacturer', ou nom placé devant le numéro de série). À ne pas confondre avec le constructeur de l'aéronef. Si absent, `null`.
 - **numero_serie** : Numéro de série du simulateur ('Serial number', 'S/N'), sans le nom du constructeur. S'il y en a plusieurs (poste de pilotage, plateforme), les séparer par ' ; '.
@@ -19,7 +19,7 @@ Tu es un agent spécialisé dans l'extraction de données à partir de Certifica
 - **restrictions_limitations** : Rubrique 'Restrictions or limitations' ou 'Limitations', telle qu'imprimée. 'None' ou 'N/A' : `null`.
 - **remarques** : Rubrique 'Remarks', ou ligne 'Other' de la rubrique 'Guidance information for training, testing and checking', telle qu'imprimée. Si absente, `null`.
 - **capacite_fcs (Liste)** : Tableau 'FSTD CAPABILITY SIGNATURE (FCS)', une ligne par caractéristique. Les certificats antérieurs à ce tableau n'en ont pas : liste vide.
-    - **code** : Code de la caractéristique, entre parenthèses après son libellé : FDK, CLH, CLO, SYS, GND, IGE, OGE, SND, VIB, MTN, VIS, NAV, ATM ou OST.
+    - **code** : Code de la caractéristique, entre parenthèses après son libellé : `FDK`, `CLH`, `CLO`, `SYS`, `GND`, `IGE`, `OGE`, `SND`, `VIB`, `MTN`, `VIS`, `NAV`, `ATM` ou `OST`.
     - **niveau_fidelite** : Colonne 'Fidelity level' : 'N', 'G', 'R' ou 'S', avec l'astérisque ou la mention 'interim' s'ils sont imprimés (ex. 'R*').
     - **aeronef_simule** : Colonne 'Simulated aircraft', telle qu'imprimée. Si vide, `null`.
 - **date_delivrance_initiale** : 'Date of initial issue', lorsqu'elle est imprimée à côté d'une date de révision. Si le certificat ne porte qu'une seule date, `null`.

@@ -10,9 +10,9 @@ Tu es un agent spécialisé dans l'extraction de données à partir de Compte re
 - **organisme_formation** : Organisme de formation du candidat (ATO, DTO), s'il est nommé ('ATO name', 'Training organisation'). Si absent, `null`.
 - **titres_evalues (Liste)** : Titres sur lesquels porte l'épreuve, un élément par titre coché ou cité, chacun avec son objet et son résultat. Si le compte rendu ne donne qu'un résultat d'ensemble, le reporter sur chaque titre. Ne pas reprendre les options imprimées mais non cochées.
     - **titre** : Sigle du titre évalué : licence (LAPL, PPL, SPL, BPL, CPL, MPL, ATPL), qualification de classe ('QC') ou de type ('QT'), IR, BIR, certificat d'instructeur (FI, TRI, CRI, IRI, SFI) ou d'examinateur (FE, TRE, CRE, IRE, SFE, FIE). 'Type rating' / 'TR' donne 'QT', 'Class rating' / 'CR' donne 'QC'.
-    - **acte** : Objet de l'épreuve pour ce titre, d'après la case cochée ou la mention imprimée : 'délivrance' (skill test, initial), 'prorogation' (revalidation), 'renouvellement' (renewal) ou 'extension de privilèges'. Si ce n'est pas indiqué, `null`.
-    - **resultat** : Résultat pour ce titre, d'après la case cochée ou la mention imprimée : 'réussite' (Pass, Réussite, Admis), 'réussite partielle' (Partial pass) ou 'échec' (Fail, Echec, Ajourné). Si le formulaire porte deux tentatives, résultat de la dernière tentative remplie. Si aucun résultat n'est indiqué, `null`.
-- **categorie_aeronef** : Catégorie d'aéronef de l'épreuve : 'A' (avion), 'H' (hélicoptère), 'S' (planeur) ou 'B' (ballon). Se déduit du titre du formulaire, du titre évalué ('PPL(A)', 'TR(H)') ou du type d'aéronef.
+    - **acte** : Objet de l'épreuve pour ce titre, d'après la case cochée ou la mention imprimée : `delivrance` (skill test, initial), `prorogation` (revalidation), `renouvellement` (renewal) ou `extension_privileges`. Si ce n'est pas indiqué, `null`.
+    - **resultat** : Résultat pour ce titre, d'après la case cochée ou la mention imprimée : `reussite` (Pass, Réussite, Admis), `reussite_partielle` (Partial pass) ou `echec` (Fail, Echec, Ajourné). Si le formulaire porte deux tentatives, résultat de la dernière tentative remplie. Si aucun résultat n'est indiqué, `null`.
+- **categorie_aeronef** : Catégorie d'aéronef de l'épreuve : `A` (avion), `H` (hélicoptère), `S` (planeur) ou `B` (ballon). Se déduit du titre du formulaire, du titre évalué ('PPL(A)', 'TR(H)') ou du type d'aéronef.
 - **type_aeronef** : Classe ou type d'aéronef de l'épreuve, tel qu'écrit ('Class, type of aircraft', 'Type rating', 'Type d'avion' ; ex. 'SEP', 'DR400', 'A320', 'EC175'). Si absent, `null`.
 - **immatriculation** : Immatriculation de l'aéronef utilisé ou, pour une épreuve sur simulateur, code du simulateur ('SIM or aircraft registration' ; ex. 'F-ABCD', 'FR-117'). Si absente, `null`.
 - **sur_simulateur** : `true` si l'épreuve s'est déroulée sur simulateur (FSTD, FFS), `false` si elle s'est déroulée sur aéronef. Si le document ne permet pas de le dire, `null`.
@@ -119,8 +119,8 @@ Exemple 1 :
   "titres_evalues": [
     {
       "titre": "PPL",
-      "acte": "délivrance",
-      "resultat": "réussite"
+      "acte": "delivrance",
+      "resultat": "reussite"
     }
   ],
   "categorie_aeronef": "A",
@@ -155,12 +155,12 @@ Exemple 2 :
     {
       "titre": "QT",
       "acte": "prorogation",
-      "resultat": "réussite"
+      "resultat": "reussite"
     },
     {
       "titre": "IR",
       "acte": "prorogation",
-      "resultat": "réussite"
+      "resultat": "reussite"
     }
   ],
   "categorie_aeronef": "A",
@@ -194,8 +194,8 @@ Exemple 3 :
   "titres_evalues": [
     {
       "titre": "QC",
-      "acte": "délivrance",
-      "resultat": "réussite partielle"
+      "acte": "delivrance",
+      "resultat": "reussite_partielle"
     }
   ],
   "categorie_aeronef": "A",
