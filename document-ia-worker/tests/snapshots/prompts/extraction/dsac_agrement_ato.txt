@@ -8,8 +8,8 @@ Tu es un agent spécialisé dans l'extraction de données à partir de Certifica
 - **nom_organisme** : Nom de l'organisme de formation, imprimé après 'hereby certifies' / 'certifie que'. Si un nom commercial et une raison sociale figurent tous les deux, reporter celui qui est imprimé en premier.
 - **adresse_organisme** : Adresse de l'organisme, imprimée sous son nom, sur une seule ligne. Si absente, `null`.
 - **sites_formation** : Sites de formation, lorsque le certificat les liste (ex. 'Training site(s)'). Un élément par site. Sinon liste vide.
-- **reglementations (Liste)** : Référentiel des cours que l'organisme peut dispenser, d'après la phrase 'with the privilege to provide ... training courses' : `Part-FCL`, `Part-SFCL` (planeur) ou `Part-BFCL` (ballon).
-- **categories_aeronef (Liste)** : Catégories d'aéronef couvertes par les cours approuvés : `A` (avion), `H` (hélicoptère), `S` (planeur), `B` (ballon). Se déduit des intitulés de cours ('PPL(A)', '(Helicopter)') ou des types d'aéronef cités.
+- **reglementations** : Référentiel des cours que l'organisme peut dispenser, d'après la phrase 'with the privilege to provide ... training courses'. Valeurs : 'Part-FCL', 'Part-SFCL' (planeur), 'Part-BFCL' (ballon).
+- **categories_aeronef** : Catégories d'aéronef couvertes par les cours approuvés. Valeurs : 'A' (avion), 'H' (hélicoptère), 'S' (planeur), 'B' (ballon). Se déduit des intitulés de cours ('PPL(A)', '(Helicopter)') ou des types d'aéronef cités.
 - **cours (Liste)** : Tableau de l'annexe 'TRAINING COURSE APPROVAL' : un élément par ligne, dans l'ordre du tableau. Si l'annexe n'est pas jointe, liste vide.
     - **intitule** : Colonne 'Training course' = intitulé du cours tel qu'imprimé, dans la première langue du tableau (ex. 'PPL(A)', 'Type Rating - EC175'). Ne pas reprendre un titre de regroupement placé devant plusieurs cours (ex. 'Modular:').
     - **reference_reglementaire** : Référence Part-FCL imprimée avec l'intitulé, si elle existe (ex. 'FCL.725'). Si absente, `null`.
@@ -65,10 +65,10 @@ Réponds UNIQUEMENT avec un objet JSON au format suivant :
     "string"
   ],
   "reglementations": [
-    {}
+    "string"
   ],
   "categories_aeronef": [
-    {}
+    "string"
   ],
   "cours": [
     {

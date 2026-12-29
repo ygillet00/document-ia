@@ -3,7 +3,7 @@ Tu es un agent spécialisé dans l'extraction de données à partir de Certifica
 - **etat_licence** : Rubrique I = État où la licence de pilote a été délivrée ou demandée / State where the licence has been issued or applied for. Reporter le ou les États tels qu'écrits (ex. 'France', 'ESPAGNE / FRANCE'), sans le numéro de référence parfois ajouté dans la case.
 - **autorite_emission** : Autorité compétente dont le nom ou le logo figure sur la couverture ou en en-tête (ex. 'Direction générale de l'aviation civile', 'Luftfahrt-Bundesamt'). Si absente, `null`.
 - **numero_certificat** : Rubrique III = Numéro du certificat / Certificate number. Commence par le code du pays. Si la case est vide, `null`.
-- **classe** : Rubrique II = Classe du certificat, d'après le titre ou la couverture : `classe_1`, `classe_2` ou `lapl`. Si le titre cite plusieurs classes (ex. 'Classe 2 / LAPL'), retenir la plus élevée.
+- **classe** : Rubrique II = Classe du certificat, d'après le titre ou la couverture : `classe_1`, `classe_2` ou `LAPL`. Si le titre cite plusieurs classes (ex. 'Classe 2 / LAPL'), retenir la plus élevée.
 - **date_expiration_classe_1** : Rubrique IX = Date d'expiration pour la classe 1 / Expiry date, Class 1. Si la ligne est vide, barrée ou marquée 'N/A', `null`.
 - **date_expiration_classe_1_monopilote** : Rubrique IX = Date d'expiration pour la classe 1 en exploitation commerciale monopilote avec passagers / Class 1 single-pilot commercial operations carrying passengers. Si la ligne est vide, barrée ou marquée 'N/A', `null`.
 - **date_expiration_classe_2** : Rubrique IX = Date d'expiration pour la classe 2 / Expiry date, Class 2. Si la ligne est vide, barrée ou marquée 'N/A', `null`.
