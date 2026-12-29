@@ -8,7 +8,12 @@ from document_ia_schemas import SupportedDocumentType
     [
         ("autre", SupportedDocumentType.AUTRE),
         ("quittance_loyer", SupportedDocumentType.QUITTANCE_LOYER),
+        (
+            "attestation_france_travail",
+            SupportedDocumentType.ATTESTATION_FRANCE_TRAVAIL,
+        ),
         ("attestation_hebergement", SupportedDocumentType.ATTESTATION_HEBERGEMENT),
+        ("attestation_pension", SupportedDocumentType.ATTESTATION_PENSION),
         ("taxe_fonciere", SupportedDocumentType.TAXE_FONCIERE),
         ("attestation_caf_msa", SupportedDocumentType.ATTESTATION_CAF_MSA),
         (
