@@ -1,5 +1,4 @@
 from datetime import date
-from enum import Enum
 from typing import Optional, Type
 
 from pydantic import BaseModel, Field
@@ -7,19 +6,6 @@ from pydantic import BaseModel, Field
 from document_ia_schemas import BaseDocumentTypeSchema
 from document_ia_schemas.base_document_type_schema import FuzzyDate
 from document_ia_schemas.field_metrics import Metric
-
-
-class Reglementation(str, Enum):
-    PART_FCL = "Part-FCL"
-    PART_SFCL = "Part-SFCL"
-    PART_BFCL = "Part-BFCL"
-
-
-class CategorieAeronef(str, Enum):
-    AVION = "A"
-    HELICOPTERE = "H"
-    PLANEUR = "S"
-    BALLON = "B"
 
 
 class CoursFormationModel(BaseModel):
@@ -135,20 +121,20 @@ class AgrementATOModel(BaseModel):
     )
 
     # --- Privilèges ---
-    reglementations: list[Reglementation] = Field(
+    reglementations: list[str] = Field(
         default_factory=list,
         description=(
             "Référentiel des cours que l'organisme peut dispenser, d'après la "
-            "phrase 'with the privilege to provide ... training courses' : "
-            "`Part-FCL`, `Part-SFCL` (planeur) ou `Part-BFCL` (ballon)."
+            "phrase 'with the privilege to provide ... training courses'. Valeurs : "
+            "'Part-FCL', 'Part-SFCL' (planeur), 'Part-BFCL' (ballon)."
         ),
         json_schema_extra={"metrics": Metric.TOKEN_SET_EQUALITY},
     )
-    categories_aeronef: list[CategorieAeronef] = Field(
+    categories_aeronef: list[str] = Field(
         default_factory=list,
         description=(
-            "Catégories d'aéronef couvertes par les cours approuvés : `A` (avion), "
-            "`H` (hélicoptère), `S` (planeur), `B` (ballon). Se déduit des "
+            "Catégories d'aéronef couvertes par les cours approuvés. Valeurs : 'A' "
+            "(avion), 'H' (hélicoptère), 'S' (planeur), 'B' (ballon). Se déduit des "
             "intitulés de cours ('PPL(A)', '(Helicopter)') ou des types d'aéronef "
             "cités."
         ),
@@ -219,8 +205,8 @@ class AgrementATOExtractSchema(BaseDocumentTypeSchema[AgrementATOModel]):
             nom_organisme="AIR FORMATION GARONNE (AFG)",
             adresse_organisme="12 avenue de l'Aéroport, 31700 Blagnac",
             sites_formation=["Toulouse Blagnac (France)"],
-            reglementations=[Reglementation.PART_FCL],
-            categories_aeronef=[CategorieAeronef.AVION],
+            reglementations=["Part-FCL"],
+            categories_aeronef=["A"],
             cours=[
                 CoursFormationModel(
                     intitule="Qualification de type A320",
@@ -250,8 +236,8 @@ class AgrementATOExtractSchema(BaseDocumentTypeSchema[AgrementATOModel]):
             nom_organisme="Noordzee Heli Training B.V.",
             adresse_organisme="Luchthavenweg 1, 5657 EA Eindhoven",
             sites_formation=[],
-            reglementations=[Reglementation.PART_FCL],
-            categories_aeronef=[CategorieAeronef.HELICOPTERE],
+            reglementations=["Part-FCL"],
+            categories_aeronef=["H"],
             cours=[
                 CoursFormationModel(
                     intitule="Commercial Pilot Licence (Helicopter) - Flying Training",
@@ -276,8 +262,8 @@ class AgrementATOExtractSchema(BaseDocumentTypeSchema[AgrementATOModel]):
             nom_organisme="Kition Flight Academy",
             adresse_organisme="5 Airport Road, 6301 Larnaca",
             sites_formation=[],
-            reglementations=[Reglementation.PART_FCL],
-            categories_aeronef=[CategorieAeronef.AVION],
+            reglementations=["Part-FCL"],
+            categories_aeronef=["A"],
             cours=[
                 CoursFormationModel(
                     intitule="PPL(A)", reference_reglementaire=None, fstd=[]

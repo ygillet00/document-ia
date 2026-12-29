@@ -12,7 +12,7 @@ from document_ia_schemas.field_metrics import Metric
 class ClasseMedicale(str, Enum):
     CLASSE_1 = "classe_1"
     CLASSE_2 = "classe_2"
-    LAPL = "lapl"
+    LAPL = "LAPL"
 
 
 class CertificatMedicalModel(BaseModel):
@@ -53,7 +53,7 @@ class CertificatMedicalModel(BaseModel):
         default=None,
         description=(
             "Rubrique II = Classe du certificat, d'après le titre ou la couverture "
-            ": `classe_1`, `classe_2` ou `lapl`. Si le titre cite plusieurs classes "
+            ": `classe_1`, `classe_2` ou `LAPL`. Si le titre cite plusieurs classes "
             "(ex. 'Classe 2 / LAPL'), retenir la plus élevée."
         ),
         json_schema_extra={"metrics": Metric.EQUALITY},
